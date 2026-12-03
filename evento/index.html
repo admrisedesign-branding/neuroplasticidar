@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neuroplasticidar — material grátis</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Diga o que seu filho precisa desenvolver e receba o material certo.">
+<meta name="theme-color" content="#1A3FBF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0E0C; --ink-md:#44403C; --ink-lt:#A8A29E;
+  --blue:#1A3FBF; --blue-dk:#122E9A; --blue-lt:#E8EDFF;
+  --gold:#D4900A; --gold-lt:#FEF3C7;
+  --sage:#2E6B3E; --sage-lt:#C6F2D8;
+  --cream:#FAF8F5; --border:#E7E2DA;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--blue);
+  color:#fff;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle at 15% 15%,rgba(255,255,255,.07) 0%,transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(212,144,10,.18) 0%,transparent 45%);
+}
+.wrap{
+  position:relative;z-index:1;
+  width:100%;max-width:560px;margin:0 auto;
+  padding:22px 20px 40px;
+  flex:1;display:flex;flex-direction:column;
+}
+
+/* ── topo ── */
+.topo{display:flex;align-items:center;gap:11px;margin-bottom:26px}
+.topo img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
+.topo b{font-size:15px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1.2}
+.topo span{font-size:11.5px;font-weight:300;color:rgba(255,255,255,.62);letter-spacing:.03em}
+
+/* ── passos ── */
+.passos{display:flex;gap:6px;margin-bottom:28px}
+.passos i{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.2);transition:background .35s ease}
+.passos i.feito{background:var(--gold)}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,7.4vw,38px);font-weight:700;line-height:1.14;
+  letter-spacing:-.022em;margin-bottom:12px;
+}
+h1 em{font-style:italic;color:#F5C842}
+.sub{font-size:15.5px;font-weight:300;line-height:1.6;color:rgba(255,255,255,.72);margin-bottom:28px}
+
+/* ── cartões de escolha ── */
+.escolhas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.escolhas.uma{grid-template-columns:1fr}
+.esc{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.085);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:15px;padding:16px 14px;
+  color:#fff;font-family:inherit;font-size:14.5px;font-weight:500;line-height:1.32;
+  text-align:left;cursor:pointer;
+  min-height:62px;
+  transition:background .18s ease,border-color .18s ease,transform .1s ease;
+}
+.esc:active{transform:scale(.975)}
+.esc:hover{background:rgba(255,255,255,.16)}
+.esc.on{background:var(--gold);border-color:var(--gold);color:#231803}
+.esc .em{font-size:19px;flex:none;line-height:1}
+.idades{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.idades .esc{justify-content:center;text-align:center;min-height:54px;font-size:15px}
+
+/* ── formulário ── */
+.campo{margin-bottom:15px}
+.campo label{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);margin-bottom:7px;letter-spacing:.02em}
+.campo label .opc{font-weight:300;color:rgba(255,255,255,.45)}
+.campo input{
+  width:100%;border:1px solid rgba(255,255,255,.26);border-radius:14px;
+  padding:15px 16px;background:rgba(255,255,255,.1);
+  font-family:inherit;font-size:16px;color:#fff;outline:none;
+  transition:border-color .18s ease,background .18s ease;
+}
+.campo input::placeholder{color:rgba(255,255,255,.4);font-weight:300}
+.campo input:focus{border-color:var(--gold);background:rgba(255,255,255,.16)}
+.campo input.erro{border-color:#FF9B8A;background:rgba(255,120,100,.14)}
+.aviso{font-size:12.5px;color:#FFC9BF;margin-top:7px;display:none}
+.aviso.ver{display:block}
+
+.btn{
+  width:100%;border:0;border-radius:50px;padding:18px;
+  background:var(--gold);color:#231803;
+  font-family:inherit;font-size:16.5px;font-weight:600;cursor:pointer;
+  margin-top:8px;transition:background .18s ease,transform .1s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:hover{background:#EBA411}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn-txt{
+  display:block;width:100%;background:none;border:0;margin-top:16px;
+  color:rgba(255,255,255,.68);font-family:inherit;font-size:14px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;padding:8px;
+}
+.voltar{
+  background:none;border:0;color:rgba(255,255,255,.55);
+  font-family:inherit;font-size:14px;cursor:pointer;
+  padding:10px 2px;margin-bottom:6px;display:inline-flex;align-items:center;gap:6px;
+}
+.voltar:hover{color:#fff}
+
+/* ── tela de pronto ── */
+.pronto{text-align:center;padding:14px 0}
+.selo{
+  width:76px;height:76px;border-radius:50%;background:var(--sage-lt);color:var(--sage);
+  display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 22px;
+}
+.resumo{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:18px;margin:24px 0 4px;text-align:left;
+}
+.resumo div{display:flex;justify-content:space-between;gap:14px;font-size:14px;padding:7px 0}
+.resumo div+div{border-top:1px solid rgba(255,255,255,.12)}
+.resumo span:first-child{color:rgba(255,255,255,.6);font-weight:300;flex:none}
+.resumo span:last-child{font-weight:500;text-align:right}
+
+/* ── fila offline ── */
+.fila{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;
+  background:#231803;color:var(--gold-lt);
+  font-size:12.5px;font-weight:500;padding:9px 16px;border-radius:50px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;
+}
+.fila.ver{display:block}
+
+.tela{display:none;animation:entra .35s ease}
+.tela.ativa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold-lt);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topo">
+    <img src="/assets/dino-icon.png" alt="" onerror="this.style.display='none'">
+    <div>
+      <b>Neuroplasticidar</b>
+      <span id="ev-nome">Bazar</span>
+    </div>
+  </div>
+
+  <div class="passos" aria-hidden="true">
+    <i id="p1" class="feito"></i><i id="p2"></i><i id="p3"></i>
+  </div>
+
+  <!-- ── 1. o objetivo ── -->
+  <section class="tela ativa" id="tela1">
+    <h1>O que seu filho precisa <em>desenvolver</em> agora?</h1>
+    <p class="sub">Escolha o que mais pesa hoje. A gente separa o material certo e manda para você.</p>
+    <div class="escolhas" id="objetivos"></div>
+  </section>
+
+  <!-- ── 2. a idade ── -->
+  <section class="tela" id="tela2">
+    <button class="voltar" onclick="volta(1)">← Voltar</button>
+    <h1>Quantos anos ele <em>tem</em>?</h1>
+    <p class="sub">O material muda bastante de uma faixa para outra.</p>
+    <div class="escolhas idades" id="idades"></div>
+  </section>
+
+  <!-- ── 3. o contato (sempre por último) ── -->
+  <section class="tela" id="tela3">
+    <button class="voltar" onclick="volta(2)">← Voltar</button>
+    <h1>Para onde <em>mandamos</em>?</h1>
+    <p class="sub">Mandamos o material e nada mais. Sem spam, e você pode pedir para sair quando quiser.</p>
+    <form id="form" novalidate>
+      <div class="campo">
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" enterkeyhint="next">
+      </div>
+      <div class="campo">
+        <label for="f-wpp">WhatsApp</label>
+        <input id="f-wpp" name="wpp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(92) 90000-0000" enterkeyhint="next">
+      </div>
+      <div class="campo">
+        <label for="f-email">E-mail <span class="opc">— opcional</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" placeholder="para receber o material em PDF" enterkeyhint="done">
+      </div>
+      <p class="aviso" id="aviso"></p>
+      <button class="btn" type="submit" id="enviar">Quero meu material</button>
+    </form>
+  </section>
+
+  <!-- ── pronto ── -->
+  <section class="tela" id="tela4">
+    <div class="pronto">
+      <div class="selo">✓</div>
+      <h1 id="ok-titulo">Pronto!</h1>
+      <p class="sub" id="ok-texto">Vamos te mandar no WhatsApp ainda hoje.</p>
+      <div class="resumo" id="ok-resumo"></div>
+      <button class="btn-txt" onclick="recomecar()">Cadastrar outra pessoa</button>
+    </div>
+  </section>
+</div>
+
+<div class="fila" id="fila"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+
+/* ══ Eventos ══
+   Para um evento novo: acrescente uma linha aqui e use /evento/?e=a-chave */
+const EVENTOS={
+  'bazar-samsung':'Bazar Samsung',
+  'bazar':'Bazar'
+};
+const chave=(new URLSearchParams(location.search).get('e')||'bazar-samsung').toLowerCase();
+const EVENTO=EVENTOS[chave]||'Bazar Samsung';
+document.getElementById('ev-nome').textContent=EVENTO;
+
+const OBJETIVOS=[
+  {id:'linguagem',   em:'💬', t:'Falar e se expressar'},
+  {id:'emocoes',     em:'💛', t:'Lidar com o que sente'},
+  {id:'funcoes',     em:'🎯', t:'Atenção e foco'},
+  {id:'motora-fina', em:'✍️', t:'Mãos, pinça e traçado'},
+  {id:'sensorial',   em:'🌿', t:'Sons, texturas e toque'},
+  {id:'alfa',        em:'📖', t:'Ler e escrever'},
+  {id:'telas',       em:'📱', t:'Menos telas'},
+  {id:'',            em:'🤔', t:'Ainda não sei'}
+];
+const IDADES=['0 a 2 anos','3 a 5 anos','6 a 8 anos','9 a 12 anos','13+'];
+
+const resp={objetivo:null,objetivoTxt:'',idade:''};
+
+/* ── montagem dos botões ── */
+document.getElementById('objetivos').innerHTML=OBJETIVOS.map((o,i)=>
+  `<button type="button" class="esc" data-i="${i}"><span class="em">${o.em}</span>${o.t}</button>`).join('');
+document.getElementById('idades').innerHTML=IDADES.map(f=>
+  `<button type="button" class="esc" data-f="${f}">${f}</button>`).join('');
+
+document.getElementById('objetivos').addEventListener('click',e=>{
+  const b=e.target.closest('.esc'); if(!b)return;
+  const o=OBJETIVOS[+b.dataset.i];
+  resp.objetivo=o.id; resp.objetivoTxt=o.t;
+  marca(b); setTimeout(()=>vai(2),170);
+});
+document.getElementById('idades').addEventListener('click',e=>{
+  const b=e.target.closest('.esc'); if(!b)return;
+  resp.idade=b.dataset.f;
+  marca(b); setTimeout(()=>vai(3),170);
+});
+function marca(b){
+  [...b.parentNode.children].forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+}
+
+/* ── navegação entre as telas ── */
+let telaAtual=1;
+function vai(n){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+  document.getElementById('tela'+n).classList.add('ativa');
+  for(let i=1;i<=3;i++)document.getElementById('p'+i).classList.toggle('feito',i<=Math.min(n,3));
+  telaAtual=n;
+  window.scrollTo({top:0,behavior:'instant'});   /* sem pulo de rolagem */
+  if(n===3)setTimeout(()=>document.getElementById('f-nome').focus(),260);
+}
+window.volta=n=>vai(n);
+
+/* ── máscara do WhatsApp ── */
+const wpp=document.getElementById('f-wpp');
+wpp.addEventListener('input',()=>{
+  let v=wpp.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>6)      v=`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  else if(v.length>2) v=`(${v.slice(0,2)}) ${v.slice(2)}`;
+  else if(v.length)   v=`(${v}`;
+  wpp.value=v;
+});
+
+/* ══ Supabase ══ */
+const sb=window.supabase?window.supabase.createClient('https://cifndytwoehbnmjllrml.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpZm5keXR3b2VoYm5tamxscm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NjM1OTIsImV4cCI6MjA5NDUzOTU5Mn0.Rkd_5t52cuQEJVPPN3sXPUukL6aEcGrwLtR2qx78Rto'):null;
+
+/* ══ Fila local: nenhum cadastro se perde se a internet cair ══ */
+const CHAVE_FILA='np_evento_fila';
+function leFila(){try{return JSON.parse(localStorage.getItem(CHAVE_FILA)||'[]')}catch(e){return[]}}
+function gravaFila(f){try{localStorage.setItem(CHAVE_FILA,JSON.stringify(f))}catch(e){}}
+function mostraFila(){
+  const n=leFila().length,el=document.getElementById('fila');
+  el.classList.toggle('ver',n>0);
+  if(n)el.textContent=n===1?'1 cadastro aguardando internet':`${n} cadastros aguardando internet`;
+}
+async function enviaFila(){
+  if(!sb)return;
+  const f=leFila(); if(!f.length)return;
+  const restam=[];
+  for(const reg of f){
+    try{
+      const{error}=await sb.from('leads').insert(reg);
+      if(error)restam.push(reg);
+    }catch(e){restam.push(reg)}
+  }
+  gravaFila(restam); mostraFila();
+}
+mostraFila(); enviaFila();
+setInterval(enviaFila,15000);
+window.addEventListener('online',enviaFila);
+
+/* ══ Envio ══ */
+const form=document.getElementById('form'),aviso=document.getElementById('aviso');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=document.getElementById('f-nome').value.trim();
+  const tel=wpp.value.replace(/\D/g,'');
+  const email=document.getElementById('f-email').value.trim();
+  const bt=document.getElementById('enviar');
+
+  document.querySelectorAll('.campo input').forEach(i=>i.classList.remove('erro'));
+  aviso.classList.remove('ver');
+
+  if(nome.length<2){erro('f-nome','Escreva seu nome, por favor.');return;}
+  if(tel.length<10){erro('f-wpp','Confira o WhatsApp — faltam números.');return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro('f-email','Esse e-mail parece incompleto.');return;}
+
+  bt.disabled=true; bt.textContent='Salvando…';
+
+  const reg={
+    name:nome,
+    email:email||'',
+    whatsapp:tel,
+    child_age:resp.idade||'',
+    symptoms:resp.objetivo?[resp.objetivo]:[],
+    recommended_kit:'Evento: '+EVENTO,
+    contact_preference:'evento',
+    status:'new'
+  };
+
+  let guardado=false;
+  if(sb){
+    try{
+      const{error}=await sb.from('leads').insert(reg);
+      if(!error)guardado=true;
+    }catch(e){}
+  }
+  /* não deu? guarda no aparelho e tenta sozinho depois — o lead não se perde */
+  if(!guardado){const f=leFila();f.push(reg);gravaFila(f);mostraFila();}
+
+  pronto(nome);
+  bt.disabled=false; bt.textContent='Quero meu material';
+});
+
+function erro(id,msg){
+  const el=document.getElementById(id);
+  el.classList.add('erro'); el.focus();
+  aviso.textContent=msg; aviso.classList.add('ver');
+}
+
+function pronto(nome){
+  const p=nome.split(' ')[0];
+  document.getElementById('ok-titulo').innerHTML=`Pronto, <em>${p}</em>!`;
+  document.getElementById('ok-texto').textContent=
+    'A Jaqueline vai te mandar o material no WhatsApp. Pode ser hoje ou amanhã.';
+  document.getElementById('ok-resumo').innerHTML=
+    `<div><span>Vai trabalhar</span><span>${resp.objetivoTxt||'A combinar'}</span></div>`+
+    `<div><span>Idade</span><span>${resp.idade||'—'}</span></div>`+
+    `<div><span>Onde nos conheceu</span><span>${EVENTO}</span></div>`;
+  vai(4);
+  document.querySelectorAll('.passos i').forEach(i=>i.classList.add('feito'));
+}
+
+/* modo balcão: cadastrar uma pessoa atrás da outra sem recarregar */
+window.recomecar=()=>{
+  form.reset();
+  resp.objetivo=null; resp.objetivoTxt=''; resp.idade='';
+  document.querySelectorAll('.esc').forEach(b=>b.classList.remove('on'));
+  aviso.classList.remove('ver');
+  document.querySelectorAll('.campo input').forEach(i=>i.classList.remove('erro'));
+  vai(1);
+};
+})();
+</script>
+</body>
+</html>

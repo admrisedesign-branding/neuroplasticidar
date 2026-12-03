@@ -2578,8 +2578,24 @@ function renderLeadsTable(list){
     const dataStr=dia.toLocaleDateString('pt-BR')+' '+dia.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     const faixa=l.child_age&&typeof l.child_age==='string'&&!l.child_age.startsWith('{')?l.child_age:'—';
     const sintomas=(l.symptoms||[]).slice(0,2).join(', ')||'—';
-    const wppFmt=l.whatsapp?`<br><a class="btn-wpp-sm" href="https://wa.me/55${l.whatsapp.replace(/\D/g,'')}" target="_blank" style="font-size:11px">💬 ${l.whatsapp}</a>`:'';
-    const tipoLabel=l.contact_preference==='kit'?'🎒 Kit':l.contact_preference==='material'?'📄 Material':l.contact_preference==='duvida_geral'?'💬 Contato':'—';
+    /* Lead de evento já sai com a mensagem escrita — é só abrir e mandar */
+    const wppLink=(()=>{
+      const n=(l.whatsapp||'').replace(/\D/g,''); if(!n)return '';
+      let t='';
+      if(l.contact_preference==='evento'){
+        const onde=(l.recommended_kit||'').replace(/^Evento:\s*/,'')||'no evento';
+        const o=OBJ((l.symptoms||[])[0]);
+        const alvo=o?o.fam.toLowerCase():'';
+        t='?text='+encodeURIComponent(
+          `Oi, ${(l.name||'').split(' ')[0]}! Aqui é a Jaqueline, da Neuroplasticidar. `+
+          `A gente se falou no ${onde}.`+
+          (alvo?` Separei um material de ${alvo}`+(l.child_age?` para a faixa de ${l.child_age}`:'')+`.`:'')+
+          ` Posso te mandar por aqui?`);
+      }
+      return `https://wa.me/55${n}${t}`;
+    })();
+    const wppFmt=l.whatsapp?`<br><a class="btn-wpp-sm" href="${wppLink}" target="_blank" style="font-size:11px">💬 ${l.whatsapp}</a>`:'';
+    const tipoLabel=l.contact_preference==='kit'?'🎒 Kit':l.contact_preference==='material'?'📄 Material':l.contact_preference==='duvida_geral'?'💬 Contato':l.contact_preference==='evento'?'🎪 Evento':'—';
     return `<tr>
     <td style="font-weight:500">${l.name||'—'}</td>
     <td style="font-size:12px"><a href="mailto:${l.email}" style="color:var(--blue)">${l.email||'—'}</a>${wppFmt}</td>
@@ -2593,7 +2609,7 @@ function renderLeadsTable(list){
       <option value="converted" ${l.status==='converted'?'selected':''}>Convertido</option>
     </select></td>
     <td style="white-space:nowrap">
-      ${l.whatsapp?`<a href="https://wa.me/55${l.whatsapp.replace(/\D/g,'')}" target="_blank" style="background:#25D366;color:#fff;padding:5px 9px;border-radius:5px;font-size:11px;text-decoration:none;margin-right:4px">💬</a>`:''}
+      ${l.whatsapp?`<a href="${wppLink}" target="_blank" style="background:#25D366;color:#fff;padding:5px 9px;border-radius:5px;font-size:11px;text-decoration:none;margin-right:4px">💬</a>`:''}
       <button class="btn-del" onclick="deleteLead('${l.id}')">×</button>
     </td>
   </tr>`;}).join('');
