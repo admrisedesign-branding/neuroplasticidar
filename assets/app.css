@@ -1213,3 +1213,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* ── preço: aviso de entrega ── */
 .brq-frete{font-size:12px;font-weight:300;color:var(--ink-lt);margin-top:6px;letter-spacing:.01em}
 .bq-frete{font-size:13px;font-weight:300;color:var(--ink-lt);margin:-2px 0 14px}
+
+/* ── HOME: hero centralizado ── */
+#hero{text-align:center}
+#hero .hero-inner{justify-items:center}
+#hero .hero-inner>div{width:100%}
+#hero .hero-eyebrow{justify-content:center}
+#hero .hero-body{margin-left:auto;margin-right:auto}
+#hero .hero-busca{margin-left:auto;margin-right:auto}
+#hero .hero-busca input{text-align:left}
+#hero .hero-atalhos{justify-content:center;margin-left:auto;margin-right:auto}
+
+/* ── HOME: título do hero que troca de dor ── */
+/* As frases ficam empilhadas na mesma célula do grid: a altura é a da
+   maior delas, então a busca não sobe e desce a cada troca. */
+.hero-title{display:grid}
+.ht-frase{
+  grid-area:1/1;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .7s ease,transform .7s ease;
+  pointer-events:none;
+}
+.ht-frase.on{opacity:1;transform:none;pointer-events:auto}
