@@ -757,6 +757,19 @@ const TAXONOMIA=[
  {id:'sono',           clin:'Sono e rotina',             fam:'Sono e rotina',               profs:[],                              match:['sono','rotina'], soFamilia:true}
 ];
 const OBJ=id=>TAXONOMIA.find(o=>o.id===id);
+
+/* ══ EVENTOS PRESENCIAIS ══
+   Fonte única: /evento/ e /quiz/?ev= leem daqui.
+   Evento novo = uma linha. */
+const EVENTOS_PRESENCIAIS={
+  'bazar-samsung':'Bazar Samsung',
+  'bazar':'Bazar'
+};
+/* Lê o evento de um lead, venha ele do quiz ou da página de evento. */
+function eventoDoLead(l){
+  const m=(l.recommended_kit||'').match(/Evento:\s*([^·]+?)\s*(?:\([^)]*\))?\s*$/);
+  return m?m[1].trim():null;
+}
 function matchObj(id,cat){const o=OBJ(id);if(!o)return false;const c=(cat||'').trim().toLowerCase();
   if(c===id)return true;                       /* categoria gravada como id exato */
   return o.match.some(m=>c.includes(m.toLowerCase()));}
@@ -1548,13 +1561,17 @@ async function submitQuiz(){
   const kit=recommendKit(quizAnswers.symptoms||[]);
   quizAnswers={...quizAnswers,name,email,wpp,uf,cidade,bairro,kit_preferido:kitPrefNome,kit_preferido_id:kitPrefId,foco,kit:kit.name};
   const pref=quizAnswers.start||'kit';
+  /* veio de um evento presencial? /quiz/?ev=bazar-samsung marca o lead */
+  const eventoNome=(typeof EVENTOS_PRESENCIAIS!=='undefined')
+    ? EVENTOS_PRESENCIAIS[(new URLSearchParams(location.search).get('ev')||'').toLowerCase()]
+    : null;
 
   // Salvar lead (com detalhes completos)
   try{
     await sb.from('leads').insert({
       name,email,whatsapp:wpp,
       symptoms:foco?[foco,...(quizAnswers.symptoms||[])]:(quizAnswers.symptoms||[]),
-      recommended_kit:pref==='acomp'?'sessao':(kitPrefId||kit.name),
+      recommended_kit:(pref==='acomp'?'sessao':(kitPrefId||kit.name))+(eventoNome?' · Evento: '+eventoNome:''),
       contact_preference:pref==='acomp'?'sessao_presencial':pref==='digital'?'material':'kit',
       status:'new',
       child_age:JSON.stringify({
@@ -2582,8 +2599,8 @@ function renderLeadsTable(list){
     const wppLink=(()=>{
       const n=(l.whatsapp||'').replace(/\D/g,''); if(!n)return '';
       let t='';
-      if(l.contact_preference==='evento'){
-        const onde=(l.recommended_kit||'').replace(/^Evento:\s*/,'').replace(/\s*\([^)]*\)\s*$/,'')||'no evento';
+      const onde=eventoDoLead(l);
+      if(onde){
         const o=OBJ((l.symptoms||[])[0]);
         const alvo=o?o.fam.toLowerCase():'';
         t='?text='+encodeURIComponent(
@@ -2595,7 +2612,8 @@ function renderLeadsTable(list){
       return `https://wa.me/55${n}${t}`;
     })();
     const wppFmt=l.whatsapp?`<br><a class="btn-wpp-sm" href="${wppLink}" target="_blank" style="font-size:11px">💬 ${l.whatsapp}</a>`:'';
-    const tipoLabel=l.contact_preference==='kit'?'🎒 Kit':l.contact_preference==='material'?'📄 Material':l.contact_preference==='duvida_geral'?'💬 Contato':l.contact_preference==='evento'?'🎪 Evento':'—';
+    const base=l.contact_preference==='kit'?'🎒 Kit':l.contact_preference==='material'?'📄 Material':l.contact_preference==='duvida_geral'?'💬 Contato':l.contact_preference==='sessao_presencial'?'🏠 Sessão':l.contact_preference==='evento'?'✍️ Contato no evento':'—';
+    const tipoLabel=eventoDoLead(l)?`🎪 ${eventoDoLead(l)} · ${base}`:base;
     return `<tr>
     <td style="font-weight:500">${l.name||'—'}</td>
     <td style="font-size:12px"><a href="mailto:${l.email}" style="color:var(--blue)">${l.email||'—'}</a>${wppFmt}</td>
