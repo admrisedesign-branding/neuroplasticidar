@@ -97,6 +97,26 @@ h1 em{font-style:italic;color:#F5C842}
 .idades{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
 .idades .esc{justify-content:center;text-align:center;min-height:54px;font-size:15px}
 
+/* ── os dois caminhos da entrada ── */
+.caminhos{display:grid;gap:14px}
+.cam{
+  display:grid;gap:7px;text-align:left;
+  background:var(--gold);border:0;border-radius:20px;
+  padding:24px 22px;color:#231803;font-family:inherit;cursor:pointer;
+  transition:transform .1s ease,background .18s ease;
+}
+.cam:active{transform:scale(.982)}
+.cam:hover{background:#EBA411}
+.cam.simples{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.26);
+  color:#fff;
+}
+.cam.simples:hover{background:rgba(255,255,255,.18)}
+.cam-em{font-size:28px;line-height:1}
+.cam-t{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.cam-d{font-size:14px;font-weight:300;line-height:1.5;opacity:.78}
+
 /* ── formulário ── */
 .campo{margin-bottom:15px}
 .campo label{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);margin-bottom:7px;letter-spacing:.02em}
@@ -177,12 +197,31 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold-lt);outlin
     </div>
   </div>
 
-  <div class="passos" aria-hidden="true">
+  <div class="passos" id="passos" aria-hidden="true">
     <i id="p1" class="feito"></i><i id="p2"></i><i id="p3"></i>
   </div>
 
+  <!-- ── 0. o caminho ── -->
+  <section class="tela ativa" id="tela0">
+    <h1>Vamos te mandar um <em>material</em>.</h1>
+    <p class="sub">Escolha por onde começar.</p>
+    <div class="caminhos">
+      <button type="button" class="cam" onclick="inicia('quiz')">
+        <span class="cam-em">🎯</span>
+        <span class="cam-t">Fazer o quiz</span>
+        <span class="cam-d">3 perguntas rápidas. A gente descobre o material certo para a idade e a necessidade.</span>
+      </button>
+      <button type="button" class="cam simples" onclick="inicia('rapido')">
+        <span class="cam-em">✍️</span>
+        <span class="cam-t">Só anotar o contato</span>
+        <span class="cam-d">Nome e WhatsApp, e pronto. A Jaqueline conversa depois.</span>
+      </button>
+    </div>
+  </section>
+
   <!-- ── 1. o objetivo ── -->
-  <section class="tela ativa" id="tela1">
+  <section class="tela" id="tela1">
+    <button class="voltar" onclick="volta(0)">← Voltar</button>
     <h1>O que seu filho precisa <em>desenvolver</em> agora?</h1>
     <p class="sub">Escolha o que mais pesa hoje. A gente separa o material certo e manda para você.</p>
     <div class="escolhas" id="objetivos"></div>
@@ -198,7 +237,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold-lt);outlin
 
   <!-- ── 3. o contato (sempre por último) ── -->
   <section class="tela" id="tela3">
-    <button class="voltar" onclick="volta(2)">← Voltar</button>
+    <button class="voltar" id="volta3" onclick="volta(2)">← Voltar</button>
     <h1>Para onde <em>mandamos</em>?</h1>
     <p class="sub">Mandamos o material e nada mais. Sem spam, e você pode pedir para sair quando quiser.</p>
     <form id="form" novalidate>
@@ -285,16 +324,27 @@ function marca(b){
 }
 
 /* ── navegação entre as telas ── */
-let telaAtual=1;
+/* modo 'quiz' = as três perguntas · modo 'rapido' = direto no contato */
+let modo='quiz';
 function vai(n){
   document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
   document.getElementById('tela'+n).classList.add('ativa');
-  for(let i=1;i<=3;i++)document.getElementById('p'+i).classList.toggle('feito',i<=Math.min(n,3));
-  telaAtual=n;
-  window.scrollTo({top:0,behavior:'instant'});   /* sem pulo de rolagem */
+
+  const passos=document.getElementById('passos');
+  passos.style.visibility=(n===0)?'hidden':'visible';
+  const ate=(modo==='rapido')?3:n;                 /* no rápido, um passo só */
+  for(let i=1;i<=3;i++)
+    document.getElementById('p'+i).classList.toggle('feito',i<=Math.min(ate,3));
+
+  /* o voltar do contato depende do caminho que a pessoa escolheu */
+  const v3=document.getElementById('volta3');
+  if(v3)v3.setAttribute('onclick',`volta(${modo==='rapido'?0:2})`);
+
+  window.scrollTo({top:0,behavior:'instant'});     /* sem pulo de rolagem */
   if(n===3)setTimeout(()=>document.getElementById('f-nome').focus(),260);
 }
-window.volta=n=>vai(n);
+window.volta=n=>{ if(n===0)modo='quiz'; vai(n); };
+window.inicia=m=>{ modo=m; vai(m==='rapido'?3:1); };
 
 /* ── máscara do WhatsApp ── */
 const wpp=document.getElementById('f-wpp');
@@ -358,7 +408,7 @@ form.addEventListener('submit',async e=>{
     whatsapp:tel,
     child_age:resp.idade||'',
     symptoms:resp.objetivo?[resp.objetivo]:[],
-    recommended_kit:'Evento: '+EVENTO,
+    recommended_kit:'Evento: '+EVENTO+(modo==='rapido'?' (contato rápido)':''),
     contact_preference:'evento',
     status:'new'
   };
@@ -386,25 +436,32 @@ function erro(id,msg){
 function pronto(nome){
   const p=nome.split(' ')[0];
   document.getElementById('ok-titulo').innerHTML=`Pronto, <em>${p}</em>!`;
-  document.getElementById('ok-texto').textContent=
-    'A Jaqueline vai te mandar o material no WhatsApp. Pode ser hoje ou amanhã.';
+  document.getElementById('ok-texto').textContent= modo==='rapido'
+    ? 'A Jaqueline vai falar com você no WhatsApp. Pode ser hoje ou amanhã.'
+    : 'A Jaqueline vai te mandar o material no WhatsApp. Pode ser hoje ou amanhã.';
+  /* no caminho rápido não há objetivo nem idade — não mostra linha vazia */
+  const linhas=[];
+  if(resp.objetivoTxt)linhas.push(['Vai trabalhar',resp.objetivoTxt]);
+  if(resp.idade)      linhas.push(['Idade',resp.idade]);
+  linhas.push(['Onde nos conheceu',EVENTO]);
   document.getElementById('ok-resumo').innerHTML=
-    `<div><span>Vai trabalhar</span><span>${resp.objetivoTxt||'A combinar'}</span></div>`+
-    `<div><span>Idade</span><span>${resp.idade||'—'}</span></div>`+
-    `<div><span>Onde nos conheceu</span><span>${EVENTO}</span></div>`;
+    linhas.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
   vai(4);
   document.querySelectorAll('.passos i').forEach(i=>i.classList.add('feito'));
 }
 
-/* modo balcão: cadastrar uma pessoa atrás da outra sem recarregar */
+/* modo balcão: cadastrar uma pessoa atrás da outra sem recarregar,
+   voltando sempre para a escolha do caminho */
 window.recomecar=()=>{
   form.reset();
   resp.objetivo=null; resp.objetivoTxt=''; resp.idade='';
   document.querySelectorAll('.esc').forEach(b=>b.classList.remove('on'));
   aviso.classList.remove('ver');
   document.querySelectorAll('.campo input').forEach(i=>i.classList.remove('erro'));
-  vai(1);
+  modo='quiz';
+  vai(0);
 };
+vai(0);   /* começa na escolha */
 })();
 </script>
 </body>

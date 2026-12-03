@@ -2583,7 +2583,7 @@ function renderLeadsTable(list){
       const n=(l.whatsapp||'').replace(/\D/g,''); if(!n)return '';
       let t='';
       if(l.contact_preference==='evento'){
-        const onde=(l.recommended_kit||'').replace(/^Evento:\s*/,'')||'no evento';
+        const onde=(l.recommended_kit||'').replace(/^Evento:\s*/,'').replace(/\s*\([^)]*\)\s*$/,'')||'no evento';
         const o=OBJ((l.symptoms||[])[0]);
         const alvo=o?o.fam.toLowerCase():'';
         t='?text='+encodeURIComponent(
