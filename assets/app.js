@@ -2601,13 +2601,26 @@ function renderLeadsTable(list){
       let t='';
       const onde=eventoDoLead(l);
       if(onde){
-        const o=OBJ((l.symptoms||[])[0]);
-        const alvo=o?o.fam.toLowerCase():'';
+        const nome=(l.name||'').split(' ')[0];
+        /* o quiz guarda a idade dentro de um JSON; o contato rápido não guarda */
+        let idade='';
+        try{ const j=JSON.parse(l.child_age||'{}'); idade=j.idade||''; }catch(e){}
+        const indicado=(l.recommended_kit||'').split(' · ')[0];
+        const ehKit=/^Kit /.test(indicado);
+        /* a ordem importa: o que a mãe pediu vem antes do que o quiz indicou.
+           Quem escolheu "guia gratuito" não recebe oferta de kit de primeira. */
+        let meio;
+        if(l.contact_preference==='material')
+          meio=` Separei o guia gratuito que você pediu`+(idade?`, para a faixa de ${idade}`:'')+`. Posso te mandar por aqui?`;
+        else if(indicado==='sessao')
+          meio=` Você comentou que gostaria de uma especialista em casa. Posso te explicar como funciona a visita?`;
+        else if(ehKit)
+          meio=` Pelo que você me contou, o ${indicado} é o indicado para o seu filho`+
+               (idade?` (${idade})`:'')+`. Posso te mostrar como ele funciona?`;
+        else
+          meio=` Fiquei de te mandar um material. Me conta: o que mais te preocupa no seu filho hoje?`;
         t='?text='+encodeURIComponent(
-          `Oi, ${(l.name||'').split(' ')[0]}! Aqui é a Jaqueline, da Neuroplasticidar. `+
-          `A gente se falou no ${onde}.`+
-          (alvo?` Separei um material de ${alvo}`+(l.child_age?` para a faixa de ${l.child_age}`:'')+`.`:'')+
-          ` Posso te mandar por aqui?`);
+          `Oi, ${nome}! Aqui é a Jaqueline, da Neuroplasticidar. A gente se falou no ${onde}.`+meio);
       }
       return `https://wa.me/55${n}${t}`;
     })();
