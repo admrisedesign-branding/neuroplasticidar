@@ -25,7 +25,7 @@
 <meta property="og:title" content="Para profissionais — Neuroplasticidar">
 <meta property="og:description" content="Acervo de materiais e brinquedos por objetivo de intervenção. Monte uma indicação e envie à família com um link.">
 <meta property="og:url" content="https://neuroplasticidar.gruposja.com/profissionais/">
-<link rel="stylesheet" href="/assets/app.css?v=1797572325">
+<link rel="stylesheet" href="/assets/app.css?v=1797573353">
 
 </head>
 <body data-nav="solido">
@@ -68,34 +68,48 @@
 <header class="pf-hero">
   <div class="bloco-in">
     <h1>Você monta o plano. A gente resolve <em>o resto da lista.</em></h1>
-    <p>Um acervo organizado por objetivo de intervenção, para você indicar à família exatamente o que ela precisa — sem ela sair procurando sozinha e voltar com o material errado.</p>
+    <p>Materiais, brinquedos e jogos organizados por objetivo de intervenção. Você indica à família exatamente o que ela precisa, sem ela sair procurando sozinha e voltar com o material errado.</p>
     <div class="pf-acts">
       <a class="pri" href="#indicar">Montar uma indicação</a>
       <a href="#cadastro">Quero fazer parte</a>
     </div>
+    <ol class="pf-passos">
+      <li><strong>Escolha os objetivos</strong><span>do plano da criança</span></li>
+      <li><strong>Envie o link</strong><span>direto no WhatsApp da família</span></li>
+      <li><strong>A família abre o acervo</strong><span>já filtrado, com o seu nome no topo</span></li>
+    </ol>
   </div>
 </header>
-
-<section class="bloco claro">
-  <div class="bloco-in">
-    <div class="bloco-top"><div><h2>Como trabalhar com a gente</h2>
-      <p>Nenhuma das formas exige exclusividade, estoque ou cadastro para começar.</p></div></div>
-    <div class="pf-tres">
-      <div><h3>Indique</h3><p>Marque os objetivos do plano, coloque seu nome e envie o link para a família. Ela abre o acervo já filtrado, com a sua indicação no topo.</p></div>
-      <div><h3>Use em atendimento</h3><p>Materiais para imprimir e brinquedos para a sua sala, escolhidos pelo objetivo que você trabalha — não por caixa fechada.</p></div>
-      <div><h3>Crie material com a gente</h3><p>Se você desenvolve atividades próprias, elas podem entrar no acervo com seu nome, depois de passar pela nossa curadoria.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="bloco creme" id="indicar">
   <div class="bloco-in">
     <div class="bloco-top"><div><h2>Montar uma indicação</h2>
-      <p>Marque os objetivos do plano da criança. O link leva a família direto aos materiais desses objetivos.</p></div></div>
-    <div class="ind-objs" id="ind-objs"></div>
-    <div class="ind-linha">
-      <input type="text" id="ind-nome" placeholder="Seu nome, como a família conhece você" autocomplete="name">
-      <button id="ind-btn" disabled>Gerar e copiar link</button>
+      <p>Leva menos de um minuto. Nada fica salvo com o nome da criança.</p></div></div>
+
+    <div class="ind-passo">
+      <p class="ind-rot"><span>1</span> Sua especialidade <small>marca os objetivos mais usados, você ajusta depois</small></p>
+      <div class="ind-esp" id="ind-esp"></div>
+    </div>
+    <div class="ind-passo">
+      <p class="ind-rot"><span>2</span> Objetivos do plano</p>
+      <div class="ind-objs" id="ind-objs"></div>
+    </div>
+    <div class="ind-passo">
+      <p class="ind-rot"><span>3</span> Indicar também <small>opcional</small></p>
+      <div class="ind-objs ind-extra">
+        <label><input type="checkbox" id="ind-kit"> Kit de boas-vindas (assinatura de brinquedos)</label>
+        <label><input type="checkbox" id="ind-plat"> Plataforma de jogos para brincar junto</label>
+      </div>
+    </div>
+    <div class="ind-passo">
+      <p class="ind-rot"><span>4</span> Seu nome</p>
+      <div class="ind-linha">
+        <input type="text" id="ind-nome" placeholder="Como a família conhece você. Ex.: Fga. Ana" autocomplete="name">
+      </div>
+    </div>
+    <div class="ind-acoes">
+      <button id="ind-wa" disabled>Enviar pelo WhatsApp</button>
+      <button id="ind-btn" class="sec" disabled>Copiar link</button>
     </div>
     <p class="ind-res" id="ind-res" aria-live="polite"></p>
   </div>
@@ -103,10 +117,13 @@
 
 <section class="bloco claro">
   <div class="bloco-in">
-    <div class="bloco-top"><div><h2>Organizado pela sua especialidade</h2>
-      <p>O acervo é indexado por objetivo de intervenção. Você procura pelo que trabalha.</p></div>
-      <a class="ver-todos" href="/materiais/">Ver o acervo completo</a></div>
-    <div class="pf-esp"><div><strong>Fonoaudiologia</strong><span>Linguagem e fala, comunicação e aquisição de vocabulário.</span></div><div><strong>Terapia ocupacional</strong><span>Motora fina, integração sensorial, atividades de vida diária e brincar simbólico.</span></div><div><strong>Fisioterapia</strong><span>Coordenação motora grossa, equilíbrio e postura.</span></div><div><strong>Psicologia</strong><span>Emoções e sentimentos, regulação e habilidades sociais.</span></div><div><strong>Neuropsicopedagogia</strong><span>Pré-alfabetização, alfabetização, vocabulário e reforçadores lúdicos.</span></div><div><strong>Supervisão ABA</strong><span>Reforçadores, pareamento e material para os objetivos do plano.</span></div><div><strong>Acompanhante terapêutico</strong><span>Material pronto para imprimir e aplicar na sessão do dia a dia.</span></div></div>
+    <div class="bloco-top"><div><h2>Outras formas de trabalhar com a gente</h2>
+      <p>Nenhuma delas exige exclusividade, estoque ou cadastro para começar.</p></div></div>
+    <div class="pf-tres">
+      <div><h3>Use em atendimento</h3><p>Materiais para imprimir e brinquedos para a sua sala, escolhidos pelo objetivo que você trabalha, não por caixa fechada.</p><a class="ver-todos" href="/brinquedos/">Ver os brinquedos</a></div>
+      <div><h3>Acompanhe com a família</h3><p>O Kit de boas-vindas e a plataforma de jogos dão à família o que fazer em casa entre uma sessão e outra.</p><a class="ver-todos" href="/#home-assinatura">Ver o kit e a plataforma</a></div>
+      <div><h3>Crie material com a gente</h3><p>Se você desenvolve atividades próprias, elas podem entrar no acervo com seu nome, depois de passar pela nossa curadoria.</p><a class="ver-todos" href="#cadastro">Quero conversar</a></div>
+    </div>
   </div>
 </section>
 
@@ -123,13 +140,13 @@
         <button type="button" aria-pressed="false" data-p="criador">Crio materiais</button>
         <button type="button" aria-pressed="false" data-p="escola">Escola ou instituição</button>
       </div>
+      <label for="cd-prof">Profissão ou especialidade</label><input id="cd-prof" placeholder="Ex.: fonoaudióloga, supervisora ABA">
+      <label for="cd-msg">Como você atende hoje?</label><textarea id="cd-msg" placeholder="Clínica, domicílio, escola, online…"></textarea>
       <label for="cd-nome">Nome completo</label><input id="cd-nome" autocomplete="name">
       <div class="g2">
         <div><label for="cd-email">E-mail</label><input id="cd-email" type="email" autocomplete="email"></div>
         <div><label for="cd-wa">WhatsApp</label><input id="cd-wa" type="tel" autocomplete="tel" placeholder="(92) 9 9999-9999"></div>
       </div>
-      <label for="cd-prof">Profissão ou especialidade</label><input id="cd-prof" placeholder="Ex.: fonoaudióloga, supervisora ABA">
-      <label for="cd-msg">Como você atende hoje?</label><textarea id="cd-msg"></textarea>
       <button class="env" id="cd-btn">Enviar</button>
       <p class="cad-ret" id="cd-ret" aria-live="polite"></p>
     </div>
@@ -155,23 +172,53 @@
 </div>
 <a href="https://wa.me/5592991479457?text=Oi!%20Vim%20pelo%20site%20da%20Neuroplasticidar" target="_blank" rel="noopener" class="wa-float" aria-label="Falar no WhatsApp" onclick="if(window.gtag)gtag('event','whatsapp_flutuante')"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.72 6.4L3.2 28.8l6.56-1.72a12.74 12.74 0 0 0 6.28 1.6h.01c7.06 0 12.8-5.74 12.8-12.8S23.1 3.2 16.04 3.2zm0 23.04h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.6 10.6 0 0 1-1.62-5.66c0-5.87 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.53c0 5.87-4.78 10.63-10.66 10.63zm5.84-7.97c-.32-.16-1.89-.93-2.19-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.5.14-.66.15-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.29 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/partials.js?v=1797572325"></script>
-<script src="/assets/app.js?v=1797572325"></script>
+<script src="/assets/partials.js?v=1797573353"></script>
+<script src="/assets/app.js?v=1797573353"></script>
 <script>
 (function(){
   // montador de indicação
-  const box=document.getElementById('ind-objs'), btn=document.getElementById('ind-btn'), nome=document.getElementById('ind-nome'), res=document.getElementById('ind-res');
-  box.innerHTML=TAXONOMIA.filter(o=>!o.soFamilia).map(o=>`<label><input type="checkbox" value="${o.id}"> ${o.clin}</label>`).join('');
+  const ESP=[
+    ['Fonoaudiologia',['Fono']],['Terapia ocupacional',['TO']],['Fisioterapia',['Fisio']],
+    ['Psicologia',['Psicólogo']],['Neuropsicopedagogia',['Neuropsicoped.']],
+    ['Supervisão ABA',['Supervisor ABA']],['Acompanhante terapêutico',null]
+  ];
+  const box=document.getElementById('ind-objs'), esp=document.getElementById('ind-esp'),
+        nome=document.getElementById('ind-nome'), res=document.getElementById('ind-res'),
+        bWa=document.getElementById('ind-wa'), bCp=document.getElementById('ind-btn');
+  const OBJ=TAXONOMIA.filter(o=>!o.soFamilia);
+  box.innerHTML=OBJ.map(o=>`<label><input type="checkbox" value="${o.id}"> ${o.clin}</label>`).join('');
+  esp.innerHTML=ESP.map(([n],i)=>`<button type="button" aria-pressed="false" data-i="${i}">${n}</button>`).join('');
   const marcados=()=>[...box.querySelectorAll('input:checked')].map(i=>i.value);
-  box.addEventListener('change',()=>{btn.disabled=!marcados().length;});
-  btn.addEventListener('click',async()=>{
+  const atualiza=()=>{const ok=marcados().length>0; bWa.disabled=bCp.disabled=!ok;};
+  function marcaEsp(i){
+    esp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i?'true':'false'));
+    const p=ESP[i][1];
+    box.querySelectorAll('input').forEach(inp=>{
+      const o=OBJ.find(x=>x.id===inp.value);
+      inp.checked=p?o.profs.some(pr=>p.includes(pr)):false;   // AT aplica de tudo: escolhe à mão
+    });
+    atualiza();
+  }
+  esp.addEventListener('click',e=>{const b=e.target.closest('button'); if(b)marcaEsp(b.dataset.i);});
+  box.addEventListener('change',atualiza);
+  function monta(){
     const u=new URL(location.origin+'/materiais/');
     u.searchParams.set('plano',marcados().join(','));
-    if(nome.value.trim())u.searchParams.set('prof',nome.value.trim());
-    const link=u.toString();
-    try{await navigator.clipboard.writeText(link);res.innerHTML='Link copiado. Cole no WhatsApp da família:<br><strong>'+link+'</strong>';}
-    catch(e){res.innerHTML='Copie o link:<br><strong>'+link+'</strong>';}
-    if(window.gtag)gtag('event','gerar_indicacao',{objetivos:marcados().join(','),profissional:nome.value.trim()});
+    const n=nome.value.trim(); if(n)u.searchParams.set('prof',n);
+    const nomes=OBJ.filter(o=>marcados().includes(o.id)).map(o=>o.fam.toLowerCase());
+    let t='Oi! Separei na Neuroplasticidar os materiais para o que estamos trabalhando'+(nomes.length?' ('+nomes.join(', ')+')':'')+':\n'+u.toString();
+    if(document.getElementById('ind-kit').checked)t+='\n\nTambém indico o Kit de boas-vindas, que leva brinquedos para casa todo mês:\n'+location.origin+'/#home-assinatura';
+    if(document.getElementById('ind-plat').checked)t+='\n\nE a plataforma de jogos para brincar junto em casa:\n'+location.origin+'/#home-plataforma';
+    if(n)t+='\n\n'+n;
+    return {link:u.toString(),texto:t};
+  }
+  const conta=(c)=>{ if(window.gtag)gtag('event','gerar_indicacao',{canal:c,objetivos:marcados().join(','),profissional:nome.value.trim(),kit:document.getElementById('ind-kit').checked,plataforma:document.getElementById('ind-plat').checked}); };
+  bWa.addEventListener('click',()=>{ const m=monta(); window.open('https://wa.me/?text='+encodeURIComponent(m.texto),'_blank','noopener'); res.innerHTML='Abrimos o WhatsApp com a mensagem pronta. É só escolher a família.'; conta('whatsapp'); });
+  bCp.addEventListener('click',async()=>{
+    const m=monta();
+    try{await navigator.clipboard.writeText(m.texto);res.innerHTML='Mensagem copiada com o link. Cole no WhatsApp da família.';}
+    catch(e){res.innerHTML='Copie o link:<br><strong>'+m.link+'</strong>';}
+    conta('copiar');
   });
   // cadastro
   let perfil='clinica';

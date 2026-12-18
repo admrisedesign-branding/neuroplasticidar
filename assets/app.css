@@ -1385,3 +1385,36 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
   .hero-ctas .btn-claro{width:100%;text-align:center}
 }
 .bloco-top p.of-tag{font-size:12.5px;font-weight:600;color:var(--gold);margin:0 0 10px;letter-spacing:.08em}
+
+/* ══ Para profissionais: passos, montador e carrosséis ══ */
+.pf-passos{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;counter-reset:p;max-width:980px}
+.pf-passos li{background:var(--ink);padding:22px 24px;counter-increment:p}
+.pf-passos li::before{content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#231803;font-size:13px;font-weight:700;margin-bottom:12px}
+.pf-passos strong{display:block;font-size:15.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.pf-passos span{font-size:14px;font-weight:300;color:rgba(255,255,255,.6)}
+.ind-passo{margin-bottom:26px}
+.ind-rot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 12px}
+.ind-rot>span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.ind-rot small{font-size:13px;font-weight:300;color:var(--ink-lt)}
+.ind-esp{display:flex;flex-wrap:wrap;gap:8px}
+.ind-esp button{background:#fff;border:1px solid var(--border-md);border-radius:50px;padding:10px 16px;font-family:inherit;font-size:14px;color:var(--ink-md);cursor:pointer}
+.ind-esp button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#indicar .ind-objs{margin-bottom:0}
+.ind-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.ind-acoes button{background:#1F8A4C;color:#fff;border:0;border-radius:50px;padding:15px 28px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ind-acoes button.sec{background:#fff;color:var(--ink);border:1px solid var(--border-md)}
+.ind-acoes button:disabled{opacity:.4;cursor:not-allowed}
+.ind-res{margin-top:14px;font-size:14.5px;color:var(--sage)}
+.pf-tres>div{display:flex;flex-direction:column}
+.pf-tres p{flex:1;margin-bottom:18px!important}
+.pf-tres .ver-todos{align-self:flex-start}
+@media(max-width:700px){
+  .pf-hero{padding:64px 20px 56px}
+  .pf-passos,.pf-tres{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;background:none;border:0;border-radius:0;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .pf-passos::-webkit-scrollbar,.pf-tres::-webkit-scrollbar{display:none}
+  .pf-passos li{flex:0 0 72%;scroll-snap-align:start;border:1px solid rgba(255,255,255,.14);border-radius:var(--r)}
+  .pf-tres>div{flex:0 0 80%;scroll-snap-align:start;border:1px solid var(--border);border-radius:var(--r)}
+  .ind-acoes button{flex:1}
+}
+#indicar .ind-linha input[type=text]{max-width:520px}
+@media(max-width:700px){.pf-passos,.pf-tres,.of-planos,.of-loja{scroll-padding:0 20px}}
