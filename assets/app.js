@@ -146,8 +146,17 @@ const CATEGORY_COVERS = {
   'Regulação emocional': 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&h=400&fit=crop&q=80',
   'Linguagem':           'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop&q=80',
 };
-function getCover(material){
-  if(material.cover_image) return material.cover_image;
+/* Fotos do Supabase saem pela otimização da Vercel: no tamanho do
+   cartão, em WebP/AVIF e com cache de 30 dias, em vez do PNG original
+   (alguns têm 2000 px e 1,4 MB para um cartão de 282 px). */
+function imgOtim(url,w){
+  if(!url||typeof url!=='string')return url;
+  if(!/^https:\/\/cifndytwoehbnmjllrml\.supabase\.co\/storage\/v1\/object\/public\//.test(url))return url;
+  if(!/gruposja\.com$|vercel\.app$/.test(location.hostname))return url;   /* fora da Vercel, o original */
+  return `/_vercel/image?url=${encodeURIComponent(url)}&w=${w||640}&q=75`;
+}
+function getCover(material,w){
+  if(material.cover_image) return imgOtim(material.cover_image,w||640);
   // Busca por palavras-chave no título
   const title=(material.title||'').toLowerCase();
   for(const [kw,url] of Object.entries(TITLE_COVERS)){
@@ -963,7 +972,7 @@ function openProduct(id){
     // Mostra primeira foto como cover de fundo
     const img=document.createElement('img');
     img.className='cover-fill';
-    img.src=getCover(p);
+    img.src=getCover(p,1280);
     img.alt=p.title;
     prev.insertBefore(img,prev.firstChild);
 
@@ -3888,7 +3897,7 @@ function clearPhoto(num,e){
 let dlgCarIdx=0,dlgCarPhotos=[];
 function dlgCarouselInit(photos){
   dlgCarPhotos=photos;dlgCarIdx=0;
-  document.getElementById('dlg-carousel').innerHTML=photos.map(src=>`<div class="dlg-carousel-slide"><img src="${src}" onerror="this.parentElement.style.display='none'"></div>`).join('');
+  document.getElementById('dlg-carousel').innerHTML=photos.map(src=>`<div class="dlg-carousel-slide"><img src="${imgOtim(src,1280)}" onerror="this.parentElement.style.display='none'"></div>`).join('');
   document.getElementById('dlg-carousel-dots').innerHTML=photos.map((_,i)=>`<button class="dlg-carousel-dot${i===0?' active':''}" onclick="dlgCarouselGo(${i})"></button>`).join('');
   document.getElementById('dlg-carr-prev').style.display=photos.length>1?'flex':'none';
   document.getElementById('dlg-carr-next').style.display=photos.length>1?'flex':'none';
@@ -3923,7 +3932,7 @@ function initCarousel(photos){
   // Slides
   document.getElementById('prod-carousel').innerHTML=carPhotos.map(src=>`
     <div style="min-width:100%;height:220px;flex-shrink:0">
-      <img src="${src}" style="width:100%;height:100%;object-fit:contain;background:var(--parchment);display:block" onerror="this.parentElement.style.display='none'">
+      <img src="${imgOtim(src,960)}" style="width:100%;height:100%;object-fit:contain;background:var(--parchment);display:block" onerror="this.parentElement.style.display='none'">
     </div>`).join('');
   // Dots — só aparecem se mais de 1 foto, quantidade exata
   const dots=document.getElementById('prod-carousel-dots');

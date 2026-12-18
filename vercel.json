@@ -28,5 +28,28 @@
       "destination": "/api/material?slug=:slug"
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "images": {
+    "sizes": [
+      320,
+      640,
+      960,
+      1280
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2592000,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "cifndytwoehbnmjllrml.supabase.co",
+        "pathname": "^/storage/v1/object/public/.*$"
+      }
+    ]
+  }
 }

@@ -1317,3 +1317,8 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
   .lj-gaveta{width:100%}
   .lj-comprar-linha{max-width:none}
 }
+
+/* título do hero: só .ht-vis aparece; as .ht-medida reservam a altura */
+.ht-frase.ht-medida{visibility:hidden;opacity:0}
+.ht-frase.ht-vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+.ht-frase.ht-vis.sai{opacity:0;transform:translateY(10px)}
