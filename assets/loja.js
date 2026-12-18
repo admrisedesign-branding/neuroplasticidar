@@ -34,6 +34,7 @@ const ls={
 
 /* Imagem do Wix no tamanho certo (as originais vêm grandes) */
 function img(url,w){
+  if(url&&typeof url==='object')url=url.url||url.id||'';   /* o carrinho manda {id,url,…} */
   if(!url)return '';
   let id='';
   const m1=String(url).match(/static\.wixstatic\.com\/media\/([^/?#]+)/);
