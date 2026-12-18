@@ -1235,3 +1235,85 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   pointer-events:none;
 }
 .ht-frase.on{opacity:1;transform:none;pointer-events:auto}
+
+/* ═══════════ LOJA (brinquedos da loja Wix) ═══════════ */
+.lj-preco{font-weight:600;color:var(--ink)}
+.lj-de{color:var(--ink-lt);font-weight:400;font-size:.88em;margin-right:4px}
+.lj-selo{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:5px 11px;border-radius:50px}
+.lj-esgot .brq-img img{opacity:.55;filter:grayscale(.4)}
+
+/* botão do carrinho: acima do WhatsApp, não em cima dele */
+.lj-botao{position:fixed;right:22px;bottom:96px;z-index:991;display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:#fff;border:0;border-radius:50px;padding:13px 18px 13px 16px;
+  font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 26px rgba(15,14,12,.28);transition:transform .15s,background .2s}
+.lj-botao:hover{background:var(--blue)}
+.lj-botao:active{transform:scale(.97)}
+.lj-botao svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lj-botao b{background:var(--gold);color:#231803;min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;padding:0 6px}
+.lj-botao[hidden]{display:none}
+
+.lj-fundo{position:fixed;inset:0;background:rgba(15,14,12,.42);z-index:1000}
+.lj-fundo[hidden]{display:none}
+.lj-gaveta{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:1001;background:var(--white,#fff);
+  display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-10px 0 40px rgba(15,14,12,.18)}
+.lj-gaveta.aberta{transform:none}
+html.lj-travado,html.lj-travado body{overflow:hidden}
+.lj-topo{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--border)}
+.lj-topo h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin:0;color:var(--ink)}
+.lj-fechar{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-md);background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.lj-linhas{flex:1;overflow-y:auto;padding:8px 24px}
+.lj-linha{display:grid;grid-template-columns:68px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--border);align-items:start}
+.lj-mini{width:68px;height:68px;border-radius:12px;overflow:hidden;background:var(--parchment);display:flex;align-items:center;justify-content:center;font-size:26px}
+.lj-mini img{width:100%;height:100%;object-fit:cover}
+.lj-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lj-info b{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.lj-info span{font-size:13px;color:var(--ink-md);font-weight:300}
+.lj-info .lj-aviso{color:#9A3412;font-weight:500}
+.lj-indisp .lj-mini{opacity:.5}
+.lj-qtd{display:flex;align-items:center;gap:8px;margin-top:8px}
+.lj-qtd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border-md);background:none;font-size:16px;cursor:pointer;color:var(--ink);font-family:inherit}
+.lj-qtd button:disabled{opacity:.4}
+.lj-qtd em{font-style:normal;font-weight:600;min-width:18px;text-align:center;font-size:14px}
+.lj-qtd .lj-tirar{width:auto;height:auto;border:0;padding:4px 2px;margin-left:6px;font-size:12.5px;color:var(--ink-lt);text-decoration:underline;text-underline-offset:3px;border-radius:0}
+.lj-valor{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.lj-vazio{text-align:center;padding:60px 10px;color:var(--ink-md)}
+.lj-vazio a{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600}
+.lj-rodape{padding:20px 24px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--cream,#FAF8F5)}
+.lj-rodape[hidden]{display:none}
+.lj-sub{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--ink-md)}
+.lj-sub b{font-size:22px;color:var(--ink)}
+.lj-nota{font-size:12.5px;color:var(--ink-lt);font-weight:300;margin:6px 0 16px}
+.lj-pagar{width:100%;border:0;border-radius:50px;padding:17px;background:var(--ink);color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s}
+.lj-pagar:hover{background:var(--blue)}
+.lj-pagar:disabled{opacity:.6;cursor:default}
+.lj-erro{font-size:13px;color:#9A3412;margin-top:10px}
+
+/* página do produto */
+.lj-galeria{display:grid;gap:12px}
+.lj-mins{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.lj-mins button{flex:none;width:72px;height:72px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--parchment);cursor:pointer;scroll-snap-align:start}
+.lj-mins button.on{border-color:var(--ink)}
+.lj-mins img{width:100%;height:100%;object-fit:cover}
+.lj-opc{margin-bottom:18px}
+.lj-opc label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:9px}
+.lj-escolhas{display:flex;flex-wrap:wrap;gap:8px}
+.lj-escolhas button{border:1px solid var(--border-md);background:none;border-radius:50px;padding:10px 16px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.lj-escolhas button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lj-escolhas button:disabled{opacity:.38;text-decoration:line-through;cursor:default}
+.lj-comprar-linha{display:flex;gap:10px;align-items:stretch;max-width:420px;margin-top:6px}
+.lj-qtdbox{display:flex;align-items:center;border:1px solid var(--border-md);border-radius:50px;padding:0 6px}
+.lj-qtdbox button{width:36px;height:36px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink)}
+.lj-qtdbox span{min-width:24px;text-align:center;font-weight:600}
+.lj-add{flex:1;border:0;border-radius:50px;padding:16px 22px;background:var(--ink);color:#fff;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;transition:background .2s}
+.lj-add:hover{background:var(--blue)}
+.lj-add:disabled{opacity:.5;cursor:default}
+.lj-msg{font-size:13.5px;margin-top:12px;min-height:1em}
+.lj-msg.ok{color:var(--sage)}.lj-msg.er{color:#9A3412}
+
+@media(max-width:640px){
+  .lj-botao{right:16px;bottom:82px;padding:12px 15px}
+  .lj-botao span{display:none}
+  .lj-gaveta{width:100%}
+  .lj-comprar-linha{max-width:none}
+}
