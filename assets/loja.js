@@ -131,7 +131,8 @@ async function variantes(produtoId){
     {query:{filter:{'productData.productId':produtoId},cursorPaging:{limit:100}}});
   return (j.variants||[]).map(v=>({
     id:v.id,
-    escolhas:(v.choices||[]).map(c=>c.optionChoiceIds||{}),
+    /* query-variants devolve optionChoices; outras rotas usam choices */
+    escolhas:(v.optionChoices||v.choices||[]).map(c=>c.optionChoiceIds||{}),
     emEstoque:!(v.inventoryStatus&&v.inventoryStatus.inStock===false),
     preco:valor(v.price&&v.price.actualPrice),
     de:valor(v.price&&v.price.compareAtPrice)
