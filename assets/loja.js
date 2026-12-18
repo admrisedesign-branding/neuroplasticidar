@@ -111,7 +111,7 @@ function textoLimpo(s){
     .replace(/<[^>]+>/g,'')
     .replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'")
     .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
-    .replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n')
+    .replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/\n\n(?=• )/g,'\n')
     .trim();
 }
 
