@@ -101,6 +101,20 @@ async function produtos(){
 
 function valor(m){ return m&&m.amount!=null?Number(m.amount):null; }
 
+/* Alguns produtos chegam com HTML colado como texto na descrição
+   ("<h1>…</h1><p>…</p>"). Vira texto corrido, com as quebras e os itens. */
+function textoLimpo(s){
+  return String(s||'')
+    .replace(/<\s*br\s*\/?>/gi,'\n')
+    .replace(/<\s*\/\s*(p|div|h[1-6]|li|ul|ol)\s*>/gi,'\n')
+    .replace(/<\s*li[^>]*>/gi,'• ')
+    .replace(/<[^>]+>/g,'')
+    .replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
+    .replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
 function normaliza(p){
   const min=valor(p.actualPriceRange&&p.actualPriceRange.minValue);
   const max=valor(p.actualPriceRange&&p.actualPriceRange.maxValue);
@@ -110,7 +124,7 @@ function normaliza(p){
   const capa=(p.media&&p.media.main&&p.media.main.image&&p.media.main.image.url)||fotos[0]||'';
   return {
     id:p.id, slug:p.slug, nome:p.name||'',
-    descricao:(p.plainDescription||'').trim(),
+    descricao:textoLimpo(p.plainDescription),
     capa, fotos:fotos.length?fotos:(capa?[capa]:[]),
     min, max, de:(de&&min&&de>min)?de:null,
     status:(p.inventory&&p.inventory.availabilityStatus)||'IN_STOCK',
