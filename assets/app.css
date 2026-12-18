@@ -1322,3 +1322,11 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
 .ht-frase.ht-medida{visibility:hidden;opacity:0}
 .ht-frase.ht-vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
 .ht-frase.ht-vis.sai{opacity:0;transform:translateY(10px)}
+
+/* O título do hero entra com a mesma animação, mas partindo de
+   opacidade 0,01 em vez de 0. O Chrome não conta como "pintado" o que
+   aparece com opacidade zero, então a frase inicial nunca entrava na
+   medida de carregamento (LCP) e a primeira troca, aos 7 s, virava o
+   número oficial. A diferença de 0 para 0,01 não se vê. */
+@keyframes fadeUpTitulo{from{opacity:.01;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+#hero .hero-title.fu{animation-name:fadeUpTitulo;opacity:.01}
