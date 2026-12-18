@@ -1330,3 +1330,58 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
    número oficial. A diferença de 0 para 0,01 não se vê. */
 @keyframes fadeUpTitulo{from{opacity:.01;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 #hero .hero-title.fu{animation-name:fadeUpTitulo;opacity:.01}
+
+/* ══ Home: ofertas (assinatura, plataforma, loja) ══ */
+.hero-ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:34px}
+#hero .hero-ctas{justify-content:center}
+.hero-cta-2{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:2px}
+.hero-cta-2:hover{border-color:#fff}
+.of-tag{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.of-cor{font-style:normal;color:var(--blue)}
+.of-faixas{display:flex;gap:10px;flex-wrap:wrap;margin:-12px 0 26px}
+.of-faixas span{background:var(--blue-lt);color:var(--blue-dk);border-radius:50px;padding:8px 16px;font-size:14px;font-weight:300}
+.of-faixas strong{font-weight:600;margin-right:4px}
+.of-planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.of-plano{position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:30px 26px 26px;display:flex;flex-direction:column}
+.of-plano.destaque{border:2px solid var(--blue);box-shadow:0 14px 40px rgba(26,63,191,.12)}
+.of-selo{position:absolute;top:-12px;left:24px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:600;border-radius:50px;padding:5px 12px}
+.of-plano h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.of-preco{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:0 0 22px}
+.of-btn{margin-top:auto;display:block;text-align:center;background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:14px 20px;border-radius:50px;text-decoration:none}
+.of-plano.destaque .of-btn{background:var(--blue)}
+.of-btn:hover{opacity:.9}
+.of-nota{margin:22px 0 0;font-size:15px;color:var(--ink-md);font-weight:300}
+.of-nota a{color:var(--blue);font-weight:600}
+.of-plat{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.of-plat h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin:0}
+.of-lead{font-size:16px;color:var(--ink-md);font-weight:300;line-height:1.65;margin:12px 0 22px;max-width:540px}
+.of-lista{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.of-lista li{position:relative;padding-left:28px;font-size:15.5px;color:var(--ink)}
+.of-lista li::before{content:'';position:absolute;left:0;top:5px;width:14px;height:8px;border-left:2.5px solid var(--sage);border-bottom:2.5px solid var(--sage);transform:rotate(-45deg)}
+.of-plat-card{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:38px 34px;text-align:center}
+.of-plat-rot{font-size:14px;color:rgba(255,255,255,.65);margin:0 0 6px}
+.of-plat-preco{font-size:46px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.of-plat-cond{font-size:14px;color:rgba(255,255,255,.65);font-weight:300;line-height:1.6;margin:0 0 26px}
+.of-plat-card .btn-claro{display:inline-block}
+.of-loja{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.of-carregando{grid-column:1/-1;color:var(--ink-lt);font-weight:300}
+#home-loja .brq-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+#home-loja .brq-img{aspect-ratio:4/3;background:var(--parchment);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#home-loja .brq-img img{width:100%;height:100%;object-fit:cover}
+#home-loja .brq-body{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column}
+#home-loja .brq-card h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:6px}
+#home-loja .brq-pe{margin-top:auto}
+@media(max-width:900px){
+  .of-plat{grid-template-columns:1fr;gap:34px}
+  .of-loja{grid-template-columns:repeat(2,1fr)}
+}
+/* celular: cards rolam na horizontal, com encaixe */
+@media(max-width:700px){
+  .of-planos,.of-loja{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:14px 20px 8px;scrollbar-width:none}
+  .of-planos::-webkit-scrollbar,.of-loja::-webkit-scrollbar{display:none}
+  .of-plano{flex:0 0 78%;scroll-snap-align:center}
+  .of-loja>.brq-card{flex:0 0 66%;scroll-snap-align:start}
+  .hero-ctas{gap:16px}
+  .hero-ctas .btn-claro{width:100%;text-align:center}
+}
+.bloco-top p.of-tag{font-size:12.5px;font-weight:600;color:var(--gold);margin:0 0 10px;letter-spacing:.08em}
