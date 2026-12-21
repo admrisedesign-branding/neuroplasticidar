@@ -25,7 +25,7 @@
 <meta property="og:title" content="Para profissionais — Neuroplasticidar">
 <meta property="og:description" content="Acervo de materiais e brinquedos por objetivo de intervenção. Monte uma indicação e envie à família com um link.">
 <meta property="og:url" content="https://neuroplasticidar.gruposja.com/profissionais/">
-<link rel="stylesheet" href="/assets/app.css?v=1797810282">
+<link rel="stylesheet" href="/assets/app.css?v=1797813807">
 
 </head>
 <body data-nav="solido">
@@ -97,7 +97,7 @@
     <div class="ind-passo">
       <p class="ind-rot"><span>3</span> Indicar também <small>opcional</small></p>
       <div class="ind-objs ind-extra">
-        <label><input type="checkbox" id="ind-kit"> Kit de boas-vindas (assinatura de brinquedos)</label>
+        <label><input type="checkbox" id="ind-kit"> Box Neuroplasticidar (brinquedos e materiais todo mês, em Manaus)</label>
         <label><input type="checkbox" id="ind-plat"> Plataforma de jogos para brincar junto</label>
       </div>
     </div>
@@ -121,7 +121,7 @@
       <p>Nenhuma delas exige exclusividade, estoque ou cadastro para começar.</p></div></div>
     <div class="pf-tres">
       <div><h3>Use em atendimento</h3><p>Materiais para imprimir e brinquedos para a sua sala, escolhidos pelo objetivo que você trabalha, não por caixa fechada.</p><a class="ver-todos" href="/brinquedos/">Ver os brinquedos</a></div>
-      <div><h3>Acompanhe com a família</h3><p>O Kit de boas-vindas e a plataforma de jogos dão à família o que fazer em casa entre uma sessão e outra.</p><a class="ver-todos" href="/#home-assinatura">Ver o kit e a plataforma</a></div>
+      <div><h3>Acompanhe com a família</h3><p>A Box Neuroplasticidar e a plataforma de jogos dão à família o que fazer em casa entre uma sessão e outra.</p><a class="ver-todos" href="/#home-assinatura">Ver a Box e a plataforma</a></div>
       <div><h3>Crie material com a gente</h3><p>Se você desenvolve atividades próprias, elas podem entrar no acervo com seu nome, depois de passar pela nossa curadoria.</p><a class="ver-todos" href="#cadastro">Quero conversar</a></div>
     </div>
   </div>
@@ -207,8 +207,8 @@
     const n=nome.value.trim(); if(n)u.searchParams.set('prof',n);
     const nomes=OBJ.filter(o=>marcados().includes(o.id)).map(o=>o.fam.toLowerCase());
     let t='Oi! Separei na Neuroplasticidar os materiais para o que estamos trabalhando'+(nomes.length?' ('+nomes.join(', ')+')':'')+':\n'+u.toString();
-    if(document.getElementById('ind-kit').checked)t+='\n\nTambém indico o Kit de boas-vindas, que leva brinquedos para casa todo mês:\n'+location.origin+'/#home-assinatura';
-    if(document.getElementById('ind-plat').checked)t+='\n\nE a plataforma de jogos para brincar junto em casa:\n'+location.origin+'/#home-plataforma';
+    if(document.getElementById('ind-kit').checked)t+='\n\nTambém indico a Box Neuroplasticidar, com brinquedos e materiais todo mês (entrega em Manaus):\n'+location.origin+'/#home-assinatura';
+    if(document.getElementById('ind-plat').checked)t+='\n\nE a plataforma de jogos Hora Divertida, para brincar junto em casa:\n'+location.origin+'/#home-plataforma';
     if(n)t+='\n\n'+n;
     return {link:u.toString(),texto:t};
   }

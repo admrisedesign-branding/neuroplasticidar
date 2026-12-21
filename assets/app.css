@@ -1441,3 +1441,8 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
 .pl-passos b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
 .pl-gar{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.55)}
 .pl-per{white-space:nowrap}
+.bx-cols{margin:-8px 0 30px;max-width:760px}
+.of-per{font-size:15px;font-weight:400;color:var(--ink-lt);margin-left:3px}
+.of-desc{font-size:14.5px;color:var(--ink-md);font-weight:300;line-height:1.6;margin:-12px 0 22px}
+.of-plano.kit{background:var(--blue-lt);border-color:transparent}
+.of-selo-k{background:var(--ink)}
