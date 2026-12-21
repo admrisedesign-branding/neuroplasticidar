@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XB74DEMLS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0XB74DEMLS');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neuroplasticidar — material grátis</title>
@@ -472,6 +480,7 @@ form.addEventListener('submit',async e=>{
 
   let guardado=false;
   if(sb){ try{ const{error}=await sb.from('leads').insert(reg); if(!error)guardado=true; }catch(e){} }
+  if(window.gtag)gtag('event','generate_lead',{origem:'evento',evento:(reg.recommended_kit||'').split('Evento:')[1]||''});
   /* não deu? guarda no aparelho e sobe sozinho depois — o lead não se perde */
   if(!guardado){const f=leFila();f.push(reg);gravaFila(f);mostraFila();}
 

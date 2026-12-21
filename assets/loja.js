@@ -211,6 +211,7 @@ async function adicionar(produtoId,variantId,qtd){
   const linha={quantity:qtd||1,catalogReference:{appId:APP_LOJA,catalogItemId:produtoId}};
   if(variantId)linha.catalogReference.options={variantId};
   const j=await api('/ecom/v1/carts/current/add-to-cart',{lineItems:[linha]});
+  if(window.gtag)gtag('event','add_to_cart',{currency:'BRL',items:[{item_id:produtoId,quantity:qtd||1}]});
   return guarda(j.cart);
 }
 async function alterar(linhaId,qtd){
@@ -226,6 +227,7 @@ async function remover(linhaId){
 /* Pagamento: cria o checkout no Wix e manda a pessoa para lá.
    Depois de pagar, o Wix devolve para /brinquedos/obrigado/. */
 async function finalizar(){
+  if(window.gtag)gtag('event','begin_checkout',{currency:'BRL'});
   const ck=await api('/ecom/v1/carts/current/create-checkout',{channelType:'WEB'});
   const origem=location.origin;
   const rs=await api('/redirect-session/v1/redirect-session',{

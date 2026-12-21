@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /brinquedos/obrigado/
+Disallow: /evento/
+
+Sitemap: https://neuroplasticidar.gruposja.com/sitemap.xml

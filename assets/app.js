@@ -1595,6 +1595,7 @@ async function submitQuiz(){
       })
     });
   }catch(e){console.warn('[quiz] erro salvando lead:',e);}
+  if(window.gtag)gtag('event','generate_lead',{origem:eventoNome?'evento':'quiz',kit:kitPrefId||kit.name,preferencia:pref||'',foco:foco||''});
 
   // Envia email do resultado do quiz
   try{
@@ -1716,6 +1717,7 @@ async function submitContact(){
   btn.textContent='Enviando…';btn.disabled=true;
   // Salva lead no banco
   try{await sb.from('leads').insert({name,email,whatsapp:wpp,symptoms:[],contact_preference:'duvida_geral',recommended_kit:'contato',status:'new'});}catch(e){}
+  if(window.gtag)gtag('event','generate_lead',{origem:'contato'});
   // Dispara email pra equipe (com reply_to = email do cliente)
   try{
     await sendEmailAction('send_contact_form',{
