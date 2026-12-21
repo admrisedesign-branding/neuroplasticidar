@@ -25,7 +25,7 @@
 <meta property="og:title" content="Neuroplasticidar — materiais para o desenvolvimento infantil">
 <meta property="og:description" content="Materiais para baixar e aplicar em casa ou em atendimento, organizados pelo que a criança precisa desenvolver. Kits de brinquedos e orientação para a família.">
 <meta property="og:url" content="https://neuroplasticidar.gruposja.com/">
-<link rel="stylesheet" href="/assets/app.css?v=1797896258">
+<link rel="stylesheet" href="/assets/app.css?v=1797897226">
 
 </head>
 <body>
@@ -390,10 +390,13 @@
     el.innerHTML=TEMAS.map(t=>{
       const n=typeof matchObj==='function'?materials.filter(p=>t.ids.some(id=>matchObj(id,p.category))).length:0;
       const q=new URLSearchParams({plano:t.ids.join(','),tema:t.n});
-      return `<a class="tema" href="/materiais/?${q}" style="--tc:${t.c}">
-        <strong>${t.n}</strong><span>${t.d}</span>
-        <em>${materials.length?(n?n+(n===1?' material':' materiais'):'Em breve'):'Ver materiais'}</em></a>`;
-    }).join('')+'<a class="tema tema-todos" href="/materiais/"><strong>Todos os materiais</strong><span>Ver o acervo completo</span><em>Abrir</em></a>';
+      const qtd=materials.length?(n?`${n}<span>${n===1?' material':' materiais'}</span>`:'Em breve'):'';
+      return `<div class="of-plano tema">
+        <h3>${t.n}</h3>
+        ${qtd?`<p class="of-preco tema-qtd">${qtd}</p>`:''}
+        <p class="of-desc">${t.d}.</p>
+        <a class="of-btn" href="/materiais/?${q}">Ver materiais</a></div>`;
+    }).join('')+'<div class="of-plano tema kit"><h3>Todos os materiais</h3><p class="of-desc">Guias, roteiros e fichas de todos os temas, gratuitos e completos.</p><a class="of-btn tema-btn-azul" href="/materiais/">Ver o acervo completo</a></div>';
   }
   temas();
   let t=0; const iv=setInterval(()=>{ if(MAT().length||++t>40){clearInterval(iv);temas();} },150);
