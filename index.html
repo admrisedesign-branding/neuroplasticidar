@@ -25,7 +25,7 @@
 <meta property="og:title" content="Neuroplasticidar — materiais para o desenvolvimento infantil">
 <meta property="og:description" content="Materiais para baixar e aplicar em casa ou em atendimento, organizados pelo que a criança precisa desenvolver. Kits de brinquedos e orientação para a família.">
 <meta property="og:url" content="https://neuroplasticidar.gruposja.com/">
-<link rel="stylesheet" href="/assets/app.css?v=1797813807">
+<link rel="stylesheet" href="/assets/app.css?v=1797896258">
 
 </head>
 <body>
@@ -212,17 +212,12 @@
   <div class="bloco-in">
     <div class="bloco-top">
       <div>
-        <h2>Materiais para baixar</h2>
-        <p>Guias, roteiros e fichas prontos para imprimir e usar em casa ou em atendimento.</p>
+        <h2>Materiais por tema</h2>
+        <p>Guias, roteiros e fichas prontos para imprimir e usar em casa ou em atendimento. Escolha o tema e veja o que temos.</p>
       </div>
       <a class="ver-todos" href="/materiais/">Ver todos os materiais</a>
     </div>
-    <div class="abas" role="tablist" aria-label="Filtrar vitrine">
-      <button role="tab" aria-selected="true" data-aba="novos">Novos</button>
-      <button role="tab" aria-selected="false" data-aba="gratuitos">Gratuitos</button>
-      <button role="tab" aria-selected="false" data-aba="completos">Completos</button>
-    </div>
-    <div class="vitrine products-grid" id="vitrine"></div>
+    <div class="temas" id="temas" aria-label="Temas dos materiais"></div>
   </div>
 </section>
 
@@ -256,7 +251,7 @@
 <a href="https://wa.me/5592991479457?text=Oi!%20Vim%20pelo%20site%20da%20Neuroplasticidar" target="_blank" rel="noopener" class="wa-float" aria-label="Falar no WhatsApp" onclick="if(window.gtag)gtag('event','whatsapp_flutuante')"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.72 6.4L3.2 28.8l6.56-1.72a12.74 12.74 0 0 0 6.28 1.6h.01c7.06 0 12.8-5.74 12.8-12.8S23.1 3.2 16.04 3.2zm0 23.04h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.6 10.6 0 0 1-1.62-5.66c0-5.87 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.53c0 5.87-4.78 10.63-10.66 10.63zm5.84-7.97c-.32-.16-1.89-.93-2.19-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.5.14-.66.15-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.29 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/partials.js?v=1797796798"></script>
-<script src="/assets/app.js?v=1797796798"></script>
+<script src="/assets/app.js?v=1797896258"></script>
 <script>
 (function(){
   /* ══ Título do hero: a mesma promessa dita por várias dores ══
@@ -379,31 +374,29 @@
     } else carrega();
   }
 
-  let aba='novos';
-  function vitrine(){
-    const v=document.getElementById('vitrine'); if(!v||!materials.length)return;
-    let l=materials.slice();
-    if(aba==='gratuitos')l=l.filter(p=>p.is_free);
-    if(aba==='completos')l=l.filter(p=>!p.is_free);
-    const n=l.length>=8?8:(l.length>=4?Math.floor(l.length/4)*4:l.length);
-    v.innerHTML=l.slice(0,n).map(cardMaterial).join('')||'<p style="grid-column:1/-1;color:var(--ink-lt);font-weight:300">Nenhum material nesta categoria ainda.</p>';
+  const TEMAS=[
+    {n:'Fala e comunicação',d:'Falar, se fazer entender e aprender palavras novas',ids:['linguagem','comunicacao','vocabulario'],c:'#E8EEFF'},
+    {n:'Leitura e escrita',d:'Da pré-alfabetização às primeiras sílabas',ids:['pre-alfa','alfa'],c:'#FFF1D6'},
+    {n:'Mãos e corpo',d:'Pinça, traçado, equilíbrio e força',ids:['motora-fina','motora-grossa'],c:'#E3F4EA'},
+    {n:'Sentidos e autonomia',d:'Sons, texturas, vestir, comer e higiene',ids:['sensorial','avd'],c:'#FDE8E1'},
+    {n:'Emoções e comportamento',d:'Lidar com o que sente e brincar de faz de conta',ids:['emocoes','simbolico'],c:'#F1E9FB'},
+    {n:'Atenção e foco',d:'Funções executivas e atividades que motivam',ids:['funcoes','reforcadores'],c:'#E2F3F5'},
+    {n:'Rotina, sono e telas',d:'Organizar o dia e diminuir as telas',ids:['sono','telas'],c:'#F4EFE6'}
+  ];
+  const MAT=()=>typeof materials!=='undefined'&&Array.isArray(materials)?materials:[];
+  function temas(){
+    const el=document.getElementById('temas'); if(!el)return;
+    const materials=MAT();
+    el.innerHTML=TEMAS.map(t=>{
+      const n=typeof matchObj==='function'?materials.filter(p=>t.ids.some(id=>matchObj(id,p.category))).length:0;
+      const q=new URLSearchParams({plano:t.ids.join(','),tema:t.n});
+      return `<a class="tema" href="/materiais/?${q}" style="--tc:${t.c}">
+        <strong>${t.n}</strong><span>${t.d}</span>
+        <em>${materials.length?(n?n+(n===1?' material':' materiais'):'Em breve'):'Ver materiais'}</em></a>`;
+    }).join('')+'<a class="tema tema-todos" href="/materiais/"><strong>Todos os materiais</strong><span>Ver o acervo completo</span><em>Abrir</em></a>';
   }
-  function mapa(){
-    const m=document.getElementById('obj-mapa'); if(!m)return;
-    m.innerHTML=TAXONOMIA.map(o=>{
-      const n=materials.filter(p=>matchObj(o.id,p.category)).length;
-      return `<a href="/materiais/?plano=${o.id}" class="${n?'':'vazio'}">
-        <strong>${o.fam}</strong><span class="clin">${o.clin}</span>
-        <span class="qtd">${n?(n+(n===1?' material':' materiais')):'Em breve'}</span></a>`;
-    }).join('');
-  }
-  document.querySelectorAll('[data-aba]').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('[data-aba]').forEach(x=>x.setAttribute('aria-selected','false'));
-    b.setAttribute('aria-selected','true'); aba=b.dataset.aba; vitrine();
-  }));
-  // espera o núcleo carregar os materiais
-  mapa();
-  let t=0; const iv=setInterval(()=>{ if(materials.length||++t>40){clearInterval(iv);vitrine();mapa();} },150);
+  temas();
+  let t=0; const iv=setInterval(()=>{ if(MAT().length||++t>40){clearInterval(iv);temas();} },150);
 })();
 </script>
 </body>

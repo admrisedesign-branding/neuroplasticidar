@@ -1446,3 +1446,16 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
 .of-desc{font-size:14.5px;color:var(--ink-md);font-weight:300;line-height:1.6;margin:-12px 0 22px}
 .of-plano.kit{background:var(--blue-lt);border-color:transparent}
 .of-selo-k{background:var(--ink)}
+
+/* ══ Home: materiais por tema (rolagem lateral) ══ */
+.temas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:4px 2px 14px;scrollbar-width:thin}
+.tema{flex:0 0 250px;scroll-snap-align:start;min-height:190px;background:var(--tc,#fff);border-radius:var(--r);padding:24px 22px 20px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.tema:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.tema strong{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.tema span{font-size:14px;font-weight:300;color:var(--ink-md);line-height:1.5}
+.tema em{margin-top:auto;padding-top:16px;font-style:normal;font-size:13.5px;font-weight:600;color:var(--blue)}
+.tema em::after{content:' →'}
+.tema-todos{background:var(--ink);color:#fff}
+.tema-todos span{color:rgba(255,255,255,.65)}
+.tema-todos em{color:var(--gold)}
+@media(max-width:700px){.temas{margin:0 -20px;padding:4px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}.temas::-webkit-scrollbar{display:none}.tema{flex-basis:72%}}

@@ -864,7 +864,9 @@ function lerPlanoDaURL(){
   const b=document.getElementById('plano-banner'),t=document.getElementById('plano-banner-txt');
   if(b&&t){
     const nomes=ids.map(id=>rotulo(OBJ(id))).join(', ');
-    t.innerHTML=(planoProf?`<b>${planoProf}</b> indicou `:'Sua terapeuta indicou ')+
+    const tema=(q.get('tema')||'').trim().replace(/[<>&"]/g,'');
+    t.innerHTML=tema&&!planoProf?`Materiais sobre <b>${tema}</b>: ${nomes}.`:
+      (planoProf?`<b>${planoProf}</b> indicou `:'Sua terapeuta indicou ')+
       `estes objetivos para o seu filho: <b>${nomes}</b>. Os materiais abaixo já estão filtrados por essa indicação.`;
     b.classList.add('on');
   }
