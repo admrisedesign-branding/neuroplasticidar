@@ -9,6 +9,15 @@
   gtag('js', new Date());
   gtag('config', 'G-0XB74DEMLS');
 </script>
+<!-- Meta Pixel (Pixel Neuroplasticidar) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2763919524079931');fbq('track','PageView');
+/* os eventos do Analytics também vão para o pixel */
+(function(){var M={generate_lead:'Lead',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',purchase:'Purchase',whatsapp_flutuante:'Contact',oferta_clique:'Contact',cadastro_profissional:'CompleteRegistration'};
+var g=window.gtag;if(typeof g!=='function')return;window.gtag=function(){var a=arguments;try{if(a[0]==='event'&&M[a[1]]){var p=Object.assign({},a[2]||{});if(a[1]==='purchase'&&p.value==null)p.value=0;fbq('track',M[a[1]],p);}}catch(e){}return g.apply(this,a);};})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2763919524079931&ev=PageView&noscript=1"/></noscript>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
