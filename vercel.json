@@ -24,6 +24,10 @@
   ],
   "rewrites": [
     {
+      "source": "/mcp/:key",
+      "destination": "/api/mcp?k=:key"
+    },
+    {
       "source": "/m/:slug",
       "destination": "/api/material?slug=:slug"
     }

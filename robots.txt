@@ -3,5 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /brinquedos/obrigado/
 Disallow: /evento/
+Disallow: /mcp/
+Disallow: /api/
 
 Sitemap: https://neuroplasticidar.gruposja.com/sitemap.xml

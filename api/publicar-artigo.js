@@ -18,7 +18,7 @@
 // Nada de segredo compartilhado no front-end — ele vazaria em qualquer inspeção.
 
 const SUPABASE_URL = 'https://cifndytwoehbnmjllrml.supabase.co';
-const SITE = 'https://neuroplasticidar.gruposja.com';
+export const SITE = 'https://neuroplasticidar.gruposja.com';
 const GA = 'G-0XB74DEMLS';
 
 const OBJ_LABEL = {
@@ -39,17 +39,28 @@ const OBJ_LABEL = {
   'sono': 'Sono e rotina'
 };
 
-const esc = s => String(s == null ? '' : s)
+export const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Parágrafos: aceita texto simples com quebras de linha duplas.
-const paras = t => String(t || '').trim().split(/\n{2,}/)
-  .filter(Boolean).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('\n');
+// Texto livre com um pouco de markdown: "## Título", "### Subtítulo", "- item", **negrito**, [texto](link).
+const inline = t => t
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const paras = t => String(t || '').trim().split(/\n{2,}/).filter(Boolean).map(p => {
+  const l = p.trim();
+  if (/^###\s/.test(l)) return `<h3>${inline(l.replace(/^###\s+/, ''))}</h3>`;
+  if (/^##\s/.test(l)) return `<h2>${inline(l.replace(/^##\s+/, ''))}</h2>`;
+  const linhas = l.split('\n');
+  if (linhas.every(x => /^[-*•]\s/.test(x.trim())))
+    return `<ul>\n${linhas.map(x => `  <li>${inline(x.trim().replace(/^[-*•]\s+/, ''))}</li>`).join('\n')}\n</ul>`;
+  return `<p>${inline(l).replace(/\n/g, '<br>')}</p>`;
+}).join('\n');
 
 const dataBR = d => new Date(d || Date.now())
   .toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Manaus' });
 
-function renderArtigo(a, irmas, css) {
+export function renderArtigo(a, irmas, css) {
   const url = `${SITE}/${a.pasta}/${a.slug}`;
   const objetivos = Array.isArray(a.objetivos) ? a.objetivos : [];
   const ids = objetivos.join(',');
@@ -88,6 +99,7 @@ function renderArtigo(a, irmas, css) {
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2763919524079931');fbq('track','PageView');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(a.title_seo)} &mdash; Neuroplasticidar</title>
@@ -122,17 +134,17 @@ function renderArtigo(a, irmas, css) {
       <span>Neuroplasticidar</span>
     </a>
     <div class="blog-nav-links">
-      <a href="/sinais/">Sinais</a>
-      <a href="/blog/">Blog</a>
-      <a href="/#objetivos">Objetivos</a>
-      <a href="/#kits">Kits</a>
-      <a href="/#especialista">Sessões</a>
+      <a href="/">Home</a>
+      <a href="/brinquedos/">Brinquedos</a>
+      <a href="/materiais/">Materiais</a>
+      <a href="/orientacao/">Orientação</a>
+      <a href="/sinais/">Conteúdos</a>
     </div>
     <a href="/" class="btn-back">&larr; Voltar ao site</a>
   </div>
 </nav>
 
-<p class="bc"><a href="/">Início</a> &rsaquo; <a href="/${a.pasta}/">Sinais</a> &rsaquo; ${esc(a.h1)}</p>
+<p class="bc"><a href="/">Início</a> &rsaquo; <a href="/sinais/">Conteúdos</a> &rsaquo; ${esc(a.h1)}</p>
 
 <article>
   <header class="article-hero">
@@ -203,7 +215,7 @@ ${irmas.map(o => `    <a href="/${o.pasta}/${o.slug}" class="related-card">
 }
 
 // ── Supabase REST (service key, server-side) ──────────────
-async function sb(path, opts = {}) {
+export async function sb(path, opts = {}) {
   const key = process.env.SUPABASE_SERVICE_KEY;
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...opts,
@@ -218,7 +230,7 @@ async function sb(path, opts = {}) {
 }
 
 // ── GitHub Contents API ───────────────────────────────────
-async function ghGet(caminho) {
+export async function ghGet(caminho) {
   const r = await fetch(
     `https://api.github.com/repos/${process.env.GITHUB_REPO}/contents/${caminho}?ref=${process.env.GITHUB_BRANCH || 'main'}`,
     { headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' } }
@@ -228,7 +240,7 @@ async function ghGet(caminho) {
   return r.json();
 }
 
-async function ghPut(caminho, conteudo, mensagem, sha) {
+export async function ghPut(caminho, conteudo, mensagem, sha) {
   const r = await fetch(
     `https://api.github.com/repos/${process.env.GITHUB_REPO}/contents/${caminho}`,
     {
@@ -251,12 +263,50 @@ async function ghPut(caminho, conteudo, mensagem, sha) {
 
 // O CSS vive num arquivo só no repositório — assim admin e site nunca divergem.
 let cssCache = null;
-async function pegarCss() {
+export async function pegarCss() {
   if (cssCache) return cssCache;
   const f = await ghGet('assets/artigo.css');
   if (!f) throw new Error('assets/artigo.css não encontrado no repositório');
   cssCache = Buffer.from(f.content, 'base64').toString('utf-8');
   return cssCache;
+}
+
+
+// Commita a página, põe o card na lista de Conteúdos e o link no mapa do site.
+export async function publicarNoSite(a, irmas, publicado_por) {
+  const css = await pegarCss();
+  const quando = new Date().toISOString();
+  const html = renderArtigo({ ...a, publicado_em: a.publicado_em || quando }, irmas, css);
+  const caminho = `${a.pasta}/${a.slug}.html`;
+  const atual = await ghGet(caminho);
+  const commit = await ghPut(caminho, html,
+    `Publica artigo: ${a.slug}${publicado_por ? ` (via ${publicado_por})` : ''}`, atual ? atual.sha : undefined);
+
+  const href = `/${a.pasta}/${a.slug}`;
+  const card = `<a class="cn-card" href="${href}"><span class="cat">${esc(a.badge || 'Artigo')}</span><strong>${esc(a.h1)}</strong><span class="d">${esc(a.descricao)}</span></a>`;
+  const lista = await ghGet('sinais/index.html');
+  if (lista) {
+    let t = Buffer.from(lista.content, 'base64').toString('utf-8');
+    const re = new RegExp(`<a class="cn-card" href="${href.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}">[\\s\\S]*?</a>`);
+    if (re.test(t)) t = t.replace(re, card);
+    else t = t.replace('<div class="cn-grid">', '<div class="cn-grid">' + card);
+    await ghPut('sinais/index.html', t, `Conteúdos: card de ${a.slug}`, lista.sha);
+  }
+  const sm = await ghGet('sitemap.xml');
+  if (sm) {
+    let t = Buffer.from(sm.content, 'base64').toString('utf-8');
+    const loc = `${SITE}${href}`;
+    if (!t.includes(`<loc>${loc}</loc>`)) {
+      t = t.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${quando.slice(0, 10)}</lastmod></url>\n</urlset>`);
+      await ghPut('sitemap.xml', t, `Sitemap: ${a.slug}`, sm.sha);
+    }
+  }
+  await sb(`artigos?id=eq.${a.id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'publicado', publicado_em: a.publicado_em || quando,
+      publicado_por: publicado_por || null, sha_github: commit.content.sha })
+  });
+  return { url: `${SITE}${href}`, commit: commit.commit.html_url };
 }
 
 export default async function handler(req, res) {
@@ -295,28 +345,11 @@ export default async function handler(req, res) {
     // PREVIEW: devolve e sai. Nada é gravado.
     if (preview) return res.status(200).json({ html });
 
-    // PUBLICAR: commita no repositório.
-    const caminho = `${a.pasta}/${a.slug}.html`;
-    const atual = await ghGet(caminho);
-    const commit = await ghPut(
-      caminho, html,
-      `Publica artigo: ${a.slug}${publicado_por ? ` (via ${publicado_por})` : ''}`,
-      atual ? atual.sha : undefined
-    );
-
-    await sb(`artigos?id=eq.${id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({
-        status: 'publicado',
-        publicado_em: new Date().toISOString(),
-        publicado_por: publicado_por || null,
-        sha_github: commit.content.sha
-      })
-    });
+    // PUBLICAR: artigo + lista de Conteúdos + mapa do site.
+    await publicarNoSite(a, irmas, publicado_por);
 
     return res.status(200).json({
       ok: true, url: `${SITE}/${a.pasta}/${a.slug}`,
-      commit: commit.commit.html_url,
       aviso: 'A Vercel republica em cerca de um minuto.'
     });
   } catch (e) {
