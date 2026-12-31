@@ -1454,3 +1454,21 @@ html.lj-travado,html.lj-travado body{overflow:hidden}
 .tema .of-desc{margin-top:-12px}
 .tema-btn-azul{background:var(--blue)!important}
 @media(max-width:700px){.temas{margin:0 -20px;padding:6px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}.temas::-webkit-scrollbar{display:none}.temas .tema{flex-basis:78%}}
+
+/* ══ Celular: leve para aparelhos antigos (A20 e parecidos) ══
+   Desfoque de vidro e animações infinitas são o que mais trava a rolagem
+   em GPU fraca. No celular saem; o visual quase não muda. */
+@media (max-width:768px),(hover:none){
+  #nav,#nav.scrolled,body[data-nav="solido"] #nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:background .2s,border-color .2s}
+  #nav.scrolled,body[data-nav="solido"] #nav{background:#faf9f6;box-shadow:none}
+  .hero-card,.hero-pill,.btn-share,.overlay,[class*="glass"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hero-card{background:rgba(255,255,255,0.12)}
+  .overlay{background:rgba(28,25,23,0.72)}
+  .hero-card,.hero-card-dino,.hp1,.hp2,[style*="infinite"]{animation:none!important}
+  .hero-texture{display:none}
+  #hero-video{display:none}
+  #site-main>section:not(#hero){content-visibility:auto;contain-intrinsic-size:auto 700px}
+}
+html.leve *,html.leve *::before,html.leve *::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.leve .fu{opacity:1!important}
+html.leve .spin{animation:spin .7s linear infinite!important}

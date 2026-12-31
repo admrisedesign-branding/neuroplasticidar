@@ -1,3 +1,5 @@
+/* celular fraco (ex.: Galaxy A20): liga o modo leve antes de tudo */
+(function(){try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,cx=n.connection;if((m&&m<=3)||(c&&c<=4)||(cx&&(cx.saveData||/2g/.test(cx.effectiveType||''))))document.documentElement.classList.add('leve');}catch(e){}})();
 
 const SUPABASE_URL='https://cifndytwoehbnmjllrml.supabase.co';
 const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpZm5keXR3b2VoYm5tamxscm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NjM1OTIsImV4cCI6MjA5NDUzOTU5Mn0.Rkd_5t52cuQEJVPPN3sXPUukL6aEcGrwLtR2qx78Rto';
@@ -224,7 +226,7 @@ const _waitAndOpen=setInterval(()=>{
   renderProducts();
   renderBag();
   renderKitsList();
-  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20));
+  {const _nv=document.getElementById('nav');let _sc=null;window.addEventListener('scroll',()=>{const v=window.scrollY>20;if(v!==_sc){_sc=v;_nv&&_nv.classList.toggle('scrolled',v);}},{passive:true});}
   // Vídeo hero — fade-in quando pronto, pulado no mobile (hero azul já fica ótimo)
   const heroVid=document.getElementById('hero-video');
   if(heroVid && !window.matchMedia('(max-width:768px)').matches){
@@ -4405,7 +4407,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
   // menu sólido fora da home: o scroll original tirava a classe no topo
   if(document.body.dataset.nav==='solido'){
     const n=document.getElementById('nav'); if(n){n.classList.add('scrolled');
-      window.addEventListener('scroll',()=>n.classList.add('scrolled'),{passive:true});}
+      }
   }
   // menu do celular
   const b=document.querySelector('.nav-burger'), m=document.getElementById('mob-menu');
